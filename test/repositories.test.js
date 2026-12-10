@@ -1,4 +1,4 @@
-import { getBranching } from '../src/scripts/repositories.js';
+import { countImages, getBranching } from '../src/scripts/repositories.js';
 import { DockerRegistryUIError } from '../src/scripts/error.js';
 import assert from 'assert';
 
@@ -68,6 +68,27 @@ describe('repositories', () => {
           'nginx',
         ]
       );
+    });
+
+    it('preserves each parent folder, including folders with a single child', () => {
+      const repositories = [
+        'example/base/redis',
+        'example/dev/frontend',
+        'example/base/postgres',
+      ];
+      const tree = getBranching(1, 4)(repositories);
+      assert.deepEqual(tree, [
+        {
+          repo: 'example/',
+          images: [
+            { repo: 'example/base/', images: ['example/base/postgres', 'example/base/redis'] },
+            { repo: 'example/dev/', images: ['example/dev/frontend'] },
+          ],
+        },
+      ]);
+      assert.equal(countImages(tree, () => true), 3);
+      assert.equal(countImages(tree, (image) => image.includes('frontend')), 1);
+      assert.equal(countImages(tree, (image) => image.includes('missing')), 0);
     });
 
     it('should branch from one to two level', () => {

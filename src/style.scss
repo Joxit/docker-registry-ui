@@ -412,10 +412,8 @@ catalog-element catalog-element material-card {
   position: relative;
 }
 
-catalog-element catalog-element.showing material-card,
-catalog-element catalog-element.hide material-card {
-  margin-top: -50px;
-  opacity: 0;
+catalog-element[hidden] {
+  display: none;
 }
 
 catalog-element catalog-element > .content {

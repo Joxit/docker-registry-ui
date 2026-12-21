@@ -36,6 +36,20 @@ Please read also the [Code Of Conduct](https://github.com/Joxit/docker-registry-
 
 Changes that are cosmetic in nature and do not add anything substantial to the stability, functionality, or testability of Docker Registry UI will generally not be accepted.
 
+## AI Contribution Guidelines
+
+_Inspired by [pelias/pelias](https://github.com/pelias/pelias)_
+
+**Issues or pull requests generated primarily by AI with little human input are not welcome.**
+
+Contributions made completely by AI have essentially no value and do nothing but create noise and errors to be discovered and solved. Keep in mind I also has access to AI tools. So if your idea of helping is to one shot "build feature X" and then send it to us, please don't.
+
+The generation of code and issue descriptions is not the bottleneck for improvement of Docker Registry UI. Instead, it's the ability to reliably evaluate changes to make sure they push the project towards higher quality. This is the part where you and I, as humans can contribute more than AI ever could.
+
+I expect that anyone contributing to Docker Registry UI has a high level of understanding of the changes they are proposing.
+
+In particular, we recommend you don't use AI to write massive pull request or issue descriptions. AI written text is usually verbose and full of hard to spot errors or irrelevant info. We'd prefer something written by you, even if it's imperfect in its own way.
+
 ## Coding conventions
 
 * I use prettier with custom preset, use `npm format` before any PR

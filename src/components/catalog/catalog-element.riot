@@ -31,7 +31,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       </a>
       <material-waves if="{ state.images }" center="true" color="#ddd"></material-waves>
       <span>
-        <i class="material-icons">send</i>
+        <i class="material-icons">{ state.images ? 'folder' : 'send' }</i>
         { state.image || state.repo }
         <div if="{state.images}" class="item-count right">
           { state.nImages } images

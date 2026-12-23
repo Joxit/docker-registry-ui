@@ -32,7 +32,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       <material-waves if="{ state.images }" center="true" color="#ddd"></material-waves>
       <span>
         <i class="material-icons">{ state.images ? 'folder' : 'send' }</i>
-        { state.image || state.repo }
+        { state.displayImage || state.image || state.repo }
         <div if="{state.images}" class="item-count right">
           { state.nImages } images
           <i class="material-icons animated {state.expanded ? 'expanded' : ''}">expand_more</i>
@@ -55,6 +55,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       each="{item in state.images}"
       z-index="{ props.zIndex - 1 }"
       item="{ item }"
+      repo="{ state.repo }"
     ></catalog-element>
   </div>
   <script>
@@ -76,6 +77,12 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         }
         if (props.showCatalogNbTags && state.image) {
           this.getNbTags(props, state);
+        }
+        if (state.image && props.repo) {
+          state.displayImage = state.image.replace(props.repo, '');
+        }
+        if (state.repo && props.repo) {
+          state.displayImage = state.repo.replace(props.repo, '');
         }
       },
       onMounted(props, state) {
